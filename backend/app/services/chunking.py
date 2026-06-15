@@ -8,6 +8,7 @@ units suitable for retrieval without performing embeddings or vector writes.
 from pydantic import BaseModel, Field
 
 from app.schemas.document import Chunk
+from app.services.recursive_text_splitter import RecursiveTextSplitter
 
 
 class ChunkingConfig(BaseModel):
@@ -30,8 +31,21 @@ class ChunkingService:
 
     def __init__(self, config: ChunkingConfig | None = None) -> None:
         self.config = config or ChunkingConfig()
+        self.text_splitter = RecursiveTextSplitter(
+            chunk_size=self.config.chunk_size,
+            chunk_overlap=self.config.chunk_overlap,
+        )
 
     def split_chunks(self, chunks: list[Chunk]) -> list[Chunk]:
-        """Split parser-level chunks into retrieval-ready chunks."""
+        """Split parser-level chunks into retrieval-ready chunks.
+        
+        Preserves document metadata with each output chunk while splitting
+        large text segments into smaller, retrieval-sized units.
+        """
 
-        raise NotImplementedError("Recursive text splitting is implemented separately.")
+        split_chunks: list[Chunk] = []
+        for chunk in chunks:
+            for text in self.text_splitter.split_text(chunk.text):
+                split_chunks.append(Chunk(text=text, metadata=chunk.metadata))
+
+        return split_chunks
