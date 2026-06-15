@@ -52,6 +52,45 @@ class Settings(BaseSettings):
         validation_alias="CORS_ALLOW_HEADERS",
     )
 
+    # OpenAI configuration
+    openai_api_key: str = Field(
+        default="",
+        validation_alias="OPENAI_API_KEY",
+        description="OpenAI API key for embeddings generation.",
+    )
+    openai_model: str = Field(
+        default="text-embedding-3-small",
+        validation_alias="OPENAI_EMBEDDING_MODEL",
+        description="OpenAI embedding model to use.",
+    )
+    openai_embedding_batch_size: int = Field(
+        default=100,
+        validation_alias="OPENAI_EMBEDDING_BATCH_SIZE",
+        description="Batch size for OpenAI embedding requests.",
+    )
+
+    # Qdrant configuration
+    qdrant_url: str = Field(
+        default="http://localhost:6333",
+        validation_alias="QDRANT_URL",
+        description="Qdrant vector database URL.",
+    )
+    qdrant_api_key: str | None = Field(
+        default=None,
+        validation_alias="QDRANT_API_KEY",
+        description="Optional Qdrant API key for authentication.",
+    )
+    qdrant_collection_name: str = Field(
+        default="documents",
+        validation_alias="QDRANT_COLLECTION_NAME",
+        description="Name of the Qdrant collection for document chunks.",
+    )
+    qdrant_vector_size: int = Field(
+        default=1536,
+        validation_alias="QDRANT_VECTOR_SIZE",
+        description="Dimension size of embeddings (text-embedding-3-small = 1536).",
+    )
+
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,
         env_file_encoding="utf-8",
