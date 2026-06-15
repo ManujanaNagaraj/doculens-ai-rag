@@ -8,6 +8,7 @@ __pycache__/
 .coverage
 htmlcov/
 .venv/
+.venv*/
 venv/
 
 # Node
@@ -45,4 +46,3 @@ logs/
 evaluation/reports/
 test-results/
 playwright-report/
-
