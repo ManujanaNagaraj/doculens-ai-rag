@@ -1,0 +1,6 @@
+# Evaluation dependencies for future RAGAS-based quality checks.
+ragas==0.2.9
+datasets==3.2.0
+pandas==2.2.3
+pytest==8.3.4
+

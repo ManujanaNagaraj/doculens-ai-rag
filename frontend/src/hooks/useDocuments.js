@@ -1,0 +1,2 @@
+// Document state hook placeholder.
+

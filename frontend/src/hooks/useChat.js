@@ -1,0 +1,2 @@
+// Chat state hook placeholder.
+
