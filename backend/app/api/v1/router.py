@@ -1,6 +1,11 @@
-"""API v1 router placeholder.
+"""Version 1 API router.
 
-Register upload, document, chat, and health endpoints here when features are
-implemented.
+Feature routers for the first public API version will be registered here as the
+backend grows. The health endpoint remains mounted at ``/health`` so deployment
+platforms can probe the service without knowing API versioning details.
 """
 
+from fastapi import APIRouter
+
+
+api_router = APIRouter()

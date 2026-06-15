@@ -26,9 +26,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r backend/requirements.txt
 
-      - name: Backend quality placeholder
+      - name: Run backend tests
+        env:
+          PYTHONPATH: backend
         run: |
-          echo "Add backend linting and tests when implementation begins."
+          pytest tests/backend
 
   frontend:
     name: Frontend checks
@@ -56,4 +58,3 @@ jobs:
       - name: Docker placeholder
         run: |
           echo "Add docker build and image publish steps when deployment targets are finalized."
-
