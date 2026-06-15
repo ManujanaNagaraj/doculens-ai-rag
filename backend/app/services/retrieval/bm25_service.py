@@ -40,9 +40,7 @@ class BM25Service:
         """
         self.chunks = chunks or []
         self.bm25: BM25Okapi | None = None
-        
-        if chunks:
-            self._build_index()
+        self._build_index()
 
     def _build_index(self) -> None:
         """Build BM25 index from chunk corpus.
@@ -51,7 +49,7 @@ class BM25Service:
         """
         if not self.chunks:
             logger.warning("Building BM25 index with empty chunk corpus")
-            self.bm25 = BM25Okapi([])
+            self.bm25 = None
             return
 
         # Tokenize chunks - simple whitespace split
