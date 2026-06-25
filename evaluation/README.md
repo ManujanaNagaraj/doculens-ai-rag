@@ -1,6 +1,24 @@
 # Evaluation
 
-RAGAS evaluation scaffold for DocuLens.
+DocuLens uses this directory for reusable RAG evaluation assets, experiment
+datasets, generated reports, and lightweight entrypoint scripts.
 
-Use this area for benchmark datasets, evaluation runners, prompt and retrieval experiments, metric configuration, and generated reports. Business logic is intentionally omitted.
+## Contents
 
+- `datasets/`: JSON or CSV benchmark sets with question, ground truth, contexts, generated answer, and metadata.
+- `reports/`: JSON, CSV, and Markdown outputs from evaluation runs.
+- `scripts/`: Thin wrappers around the root evaluation CLI.
+- `metrics/`: Central metric and threshold configuration for RAGAS experiments.
+
+## Supported Metrics
+
+- Faithfulness
+- Context Precision
+- Context Recall
+- Answer Relevancy
+
+## Example
+
+```bash
+python evaluate.py --dataset evaluation/datasets/sample.json --output evaluation/reports/
+```
