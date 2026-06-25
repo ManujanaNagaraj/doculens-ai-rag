@@ -52,11 +52,93 @@ class Settings(BaseSettings):
         validation_alias="CORS_ALLOW_HEADERS",
     )
 
+    # OpenAI configuration
+    openai_api_key: str = Field(
+        default="",
+        validation_alias="OPENAI_API_KEY",
+        description="OpenAI API key for GPT and embedding models",
+    )
+    openai_model: str = Field(
+        default="gpt-4o-mini",
+        validation_alias="OPENAI_MODEL",
+        description="OpenAI model for question-answering",
+    )
+    openai_embedding_model: str = Field(
+        default="text-embedding-3-small",
+        validation_alias="OPENAI_EMBEDDING_MODEL",
+        description="OpenAI model for embeddings",
+    )
+    openai_embedding_batch_size: int = Field(
+        default=100,
+        ge=1,
+        validation_alias="OPENAI_EMBEDDING_BATCH_SIZE",
+        description="Batch size for OpenAI embedding requests",
+    )
+    openai_temperature: float = Field(
+        default=0.7,
+        ge=0.0,
+        le=2.0,
+        validation_alias="OPENAI_TEMPERATURE",
+        description="Default sampling temperature for GPT",
+    )
+    openai_max_tokens: int = Field(
+        default=1024,
+        ge=100,
+        le=4096,
+        validation_alias="OPENAI_MAX_TOKENS",
+        description="Default max tokens for GPT responses",
+    )
+
+    # Retrieval configuration
+    retrieval_top_k: int = Field(
+        default=5,
+        ge=1,
+        le=20,
+        validation_alias="RETRIEVAL_TOP_K",
+        description="Default number of chunks to retrieve",
+    )
+
+    # Qdrant configuration
+    qdrant_url: str = Field(
+        default="http://localhost:6333",
+        validation_alias="QDRANT_URL",
+        description="Qdrant vector database URL",
+    )
+    qdrant_api_key: str | None = Field(
+        default=None,
+        validation_alias="QDRANT_API_KEY",
+        description="Optional Qdrant API key",
+    )
+    qdrant_collection_name: str = Field(
+        default="documents",
+        validation_alias=AliasChoices("QDRANT_COLLECTION_NAME", "QDRANT_COLLECTION"),
+        description="Qdrant collection for document chunks",
+    )
+    qdrant_vector_size: int = Field(
+        default=1536,
+        ge=1,
+        validation_alias="QDRANT_VECTOR_SIZE",
+        description="Embedding vector size",
+    )
+    rrf_k: int = Field(
+        default=60,
+        ge=1,
+        validation_alias="RRF_K",
+        description="Reciprocal Rank Fusion k value",
+    )
+    openai_timeout_seconds: float = Field(
+        default=30.0,
+        gt=0,
+        validation_alias="OPENAI_TIMEOUT_SECONDS",
+        description="Timeout for OpenAI GPT requests",
+    )
+
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        populate_by_name=True,
     )
 
     @field_validator("api_v1_prefix")
