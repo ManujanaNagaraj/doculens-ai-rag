@@ -1,2 +1,0 @@
-// Shared frontend constants placeholder.
-
