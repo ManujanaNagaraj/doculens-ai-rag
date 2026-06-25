@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "name": "DocuLens sample evaluation dataset",
+    "description": "Small example dataset showing the expected RAGAS evaluation format."
+  },
+  "examples": [
+    {
+      "question": "What is machine learning?",
+      "ground_truth": "Machine learning is a subset of artificial intelligence that enables systems to learn from data.",
+      "retrieved_context": [
+        "Machine learning is a subset of artificial intelligence that enables systems to learn from data."
+      ],
+      "generated_answer": "Machine learning is a subset of artificial intelligence that enables systems to learn from data.",
+      "metadata": {
+        "source": "AI_Book.pdf",
+        "page": 12
+      }
+    }
+  ]
+}
