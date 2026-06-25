@@ -18,6 +18,11 @@ qdrant-client==1.12.1
 rank-bm25==0.2.2
 numpy==2.2.1
 
+# RAG evaluation
+ragas==0.2.9
+datasets==3.2.0
+pandas==2.2.3
+
 # Observability, testing, and quality tooling
 structlog==24.4.0
 pytest==8.3.4

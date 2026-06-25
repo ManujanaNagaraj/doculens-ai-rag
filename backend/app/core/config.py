@@ -132,6 +132,16 @@ class Settings(BaseSettings):
         validation_alias="OPENAI_TIMEOUT_SECONDS",
         description="Timeout for OpenAI GPT requests",
     )
+    evaluation_dataset_path: str = Field(
+        default="evaluation/datasets/sample.json",
+        validation_alias="EVALUATION_DATASET_PATH",
+        description="Default RAG evaluation dataset path",
+    )
+    evaluation_report_dir: str = Field(
+        default="evaluation/reports",
+        validation_alias="EVALUATION_REPORT_DIR",
+        description="Default directory for evaluation reports",
+    )
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,
