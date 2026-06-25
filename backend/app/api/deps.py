@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import Depends
 
 from app.core.config import Settings, get_settings
+from app.evaluation.service import EvaluationService
 from app.services.embeddings import EmbeddingService, OpenAIEmbeddingService
 from app.services.gpt_service import GPTService
 from app.services.rag_pipeline import RAGPipeline
@@ -107,6 +108,13 @@ def get_rag_pipeline(
     )
 
 
+def get_evaluation_service() -> EvaluationService:
+    """Create the reusable evaluation service."""
+
+    return EvaluationService()
+
+
 SettingsDep = Annotated[Settings, Depends(get_app_settings)]
 GPTServiceDep = Annotated[GPTService, Depends(get_gpt_service)]
 RAGPipelineDep = Annotated[RAGPipeline, Depends(get_rag_pipeline)]
+EvaluationServiceDep = Annotated[EvaluationService, Depends(get_evaluation_service)]
